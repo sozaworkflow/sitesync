@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteSync</title>
+
+<meta name="description" content="Premium websites for blue-collar businesses at an affordable rate. Integrated booking systems powered by Airtable.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#1F3A8A;
+--dark:#0F172A;
+--light:#F3F4F6;
+--accent:#3B82F6;
+--card:#FFFFFF;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--light);
+color:var(--dark);
+line-height:1.6;
+}
+
+/* NAV */
+
+.top-bar{
+background:var(--dark);
+padding:18px 0;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+transition:.3s ease;
+}
+
+.top-bar.shrink{
+padding:10px 0;
+box-shadow:0 8px 18px rgba(0,0,0,.35);
+}
+
+.container{
+width:92%;
+max-width:1200px;
+margin:auto;
+}
+
+.brand{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.nav-book{
+background:var(--accent);
+color:#fff;
+padding:10px 24px;
+border-radius:40px;
+font-weight:600;
+text-decoration:none;
+transition:.25s ease;
+}
+
+.nav-book:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 18px rgba(59,130,246,.35);
+}
+
+/* HERO */
+
+.hero{
+padding:170px 0 140px;
+background:linear-gradient(rgba(15,23,42,.96),rgba(15,23,42,.96));
+color:#fff;
+position:relative;
+}
+
+.hero-flex{
+display:flex;
+align-items:center;
+gap:70px;
+}
+
+.hero-logo img{
+width:170px;
+opacity:.95;
+}
+
+.hero-content{
+flex:1;
+}
+
+.hero h1{
+font-size:clamp(2.1rem,4vw,3rem);
+font-weight:700;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.05rem;
+margin-bottom:40px;
+max-width:640px;
+opacity:.9;
+}
+
+.btn{
+display:inline-block;
+background:var(--primary);
+color:#fff;
+padding:16px 38px;
+border-radius:50px;
+font-weight:600;
+text-decoration:none;
+transition:.3s ease;
+margin-bottom:30px;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 25px rgba(0,0,0,.35);
+}
+
+/* TRUST BAR */
+
+.trust-bar{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+bottom:-60px;
+width:94%;
+max-width:1100px;
+background:var(--accent);
+color:#fff;
+padding:36px 40px;
+border-radius:24px;
+font-weight:600;
+display:flex;
+flex-wrap:wrap;
+gap:28px;
+justify-content:center;
+align-items:center;
+box-shadow:0 28px 55px rgba(0,0,0,.30);
+font-size:1.05rem;
+text-align:center;
+}
+
+/* SECTIONS */
+
+.section{
+padding:110px 0;
+}
+
+.section-title{
+margin-bottom:36px;
+font-size:clamp(1.6rem,3vw,2.2rem);
+font-weight:600;
+}
+
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:26px;
+}
+
+.card{
+background:var(--card);
+padding:26px;
+border-radius:16px;
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+transition:.35s ease;
+opacity:0;
+transform:translateY(30px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card h3{
+font-weight:600;
+margin-bottom:10px;
+}
+
+/* REVEAL */
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:.8s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* CTA */
+
+.cta{
+background:var(--primary);
+color:#fff;
+text-align:center;
+padding:100px 20px;
+}
+
+/* FOOTER */
+
+.footer{
+background:var(--dark);
+color:#ddd;
+padding:70px 0 30px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:28px;
+margin-bottom:30px;
+}
+
+.footer h4{
+color:#fff;
+margin-bottom:12px;
+font-weight:600;
+}
+
+.footer a{
+color:var(--accent);
+text-decoration:none;
+}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.15);
+padding-top:18px;
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:10px;
+font-size:.85rem;
+opacity:.7;
+}
+
+/* MICRO CASE STUDY STICKY */
+
+.micro-study{
+position:fixed;
+right:30px;
+bottom:30px;
+width:180px;
+background:#1F3A8A;
+color:#fff;
+border-radius:18px;
+box-shadow:0 15px 35px rgba(0,0,0,.35);
+overflow:hidden;
+cursor:pointer;
+transition:all .45s cubic-bezier(.16,1,.3,1);
+z-index:1500;
+opacity:0;
+transform:translateY(40px);
+}
+
+.micro-study.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.micro-header{
+padding:16px 18px;
+font-weight:600;
+text-align:center;
+}
+
+.micro-content{
+max-height:0;
+overflow:hidden;
+padding:0 20px;
+transition:max-height .5s cubic-bezier(.16,1,.3,1), padding .3s ease;
+font-size:.9rem;
+line-height:1.5;
+}
+
+.micro-study.active{
+width:320px;
+}
+
+.micro-study.active .micro-content{
+max-height:500px;
+padding:20px;
+}
+
+.micro-study h4{
+margin-top:10px;
+margin-bottom:6px;
+font-size:.95rem;
+color:#93C5FD;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero-flex{
+flex-direction:column;
+text-align:center;
+gap:35px;
+}
+
+.hero-logo img{
+width:130px;
+}
+
+.trust-bar{
+flex-direction:column;
+gap:16px;
+bottom:-70px;
+padding:28px 26px;
+}
+
+.section{
+padding:85px 0;
+}
+
+.micro-study{
+right:15px;
+bottom:15px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+<div class="container brand">
+<div style="color:#fff;font-weight:700;">SITESYNC</div>
+<div class="nav-right">
+<a href="tel:9109901576" style="color:var(--accent);font-weight:600;text-decoration:none;">(910) 990-1576</a>
+<a href="#request-service" class="nav-book">Book a Demo</a>
+</div>
+</div>
+</div>
+
+<section class="hero reveal">
+<div class="container hero-flex">
+
+<div class="hero-logo">
+<img src="logo.png" alt="SiteSync Logo">
+</div>
+
+<div class="hero-content">
+<h1>Premium Websites Built for Contractors & Local Service Businesses</h1>
+<p>
+Modern, high-converting websites with integrated booking systems — built specifically for blue-collar businesses.
+Premium presentation. Affordable rate. Clean automation powered by Airtable.
+</p>
+<a href="tel:9109901576" class="btn">Call Now</a>
+</div>
+
+</div>
+
+<div class="trust-bar">
+⚙ Built for Blue-Collar Businesses  
+📩 Booking Requests Sent Directly to Email  
+🌐 Fast, Modern One-Page Websites  
+🔵 Clean Grey • White • Blue Design
+</div>
+</section>
+
+<section class="section reveal">
+<div class="container">
+<h2 class="section-title">What We Provide</h2>
+<div class="card-grid">
+<div class="card"><h3>Modern Landing Pages</h3><p>Clean, premium-feeling websites that build instant trust.</p></div>
+<div class="card"><h3>Integrated Booking Systems</h3><p>Customer requests delivered directly to your email through Airtable automation.</p></div>
+<div class="card"><h3>Fast Deployment</h3><p>Live quickly with professional hosting and performance optimization.</p></div>
+<div class="card"><h3>Built for Trades</h3><p>Designed for HVAC, plumbing, electrical, landscaping, and service businesses.</p></div>
+</div>
+</div>
+</section>
+
+<section class="cta reveal">
+<h2>Ready to Upgrade Your Online Presence?</h2>
+<a href="tel:9109901576" class="btn">Call (910) 990-1576</a>
+</section>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<h4>SiteSync</h4>
+<p>Web Design for Blue-Collar Businesses</p>
+<p>Booking Systems Powered by Airtable</p>
+</div>
+<div>
+<h4>Contact</h4>
+<a href="tel:9109901576">(910) 990-1576</a>
+<p>Serving North Carolina & Beyond</p>
+</div>
+<div>
+<h4>Built For</h4>
+<p>HVAC • Plumbing • Electrical • Landscaping • Contractors</p>
+</div>
+</div>
+<div class="footer-bottom">
+<div>© <span id="year"></span> SiteSync</div>
+<div>Premium at an Accessible Rate</div>
+</div>
+</div>
+</footer>
+
+<!-- MICRO CASE STUDY -->
+
+<div class="micro-study" id="microStudy">
+  <div class="micro-header" onclick="toggleMicro()">What We Provide</div>
+  <div class="micro-content">
+    <h4>The Problem</h4>
+    <p>Local contractor had no website and was missing after-hours leads.</p>
+
+    <h4>What We Built</h4>
+    <p>Modern landing page with integrated Airtable booking system that sends requests directly to email.</p>
+
+    <h4>The Result</h4>
+    <p>New inbound booking requests, stronger credibility, and zero missed digital leads.</p>
+  </div>
+</div>
+
+<script>
+const navbar=document.querySelector(".top-bar");
+window.addEventListener("scroll",()=>{
+window.scrollY>50?navbar.classList.add("shrink"):navbar.classList.remove("shrink");
+});
+
+const reveals=document.querySelectorAll(".reveal, .card");
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+},{threshold:.15});
+reveals.forEach(el=>observer.observe(el));
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* MICRO STUDY */
+
+const micro = document.getElementById("microStudy");
+
+function toggleMicro(){
+micro.classList.toggle("active");
+}
+
+document.addEventListener("click", function(e){
+if(!micro.contains(e.target)){
+micro.classList.remove("active");
+}
+});
+
+const microObserver = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+micro.classList.add("show");
+}
+});
+},{threshold:.3});
+
+microObserver.observe(document.querySelector(".section"));
+</script>
+
+</body>
+</html>
